@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>My Queen ❤️ Anniversary</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<audio id="music" src="anniversary-song.mp3" loop></audio>
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">♫ Play Music</button>
+
+<!-- 1. PASSWORD -->
+<section class="page active" id="pinPage">
+
+    <div class="pin-card">
+        <div class="pin-heart">❤️</div>
+        <div class="small-title">WELCOME TO</div>
+        <h1 style="font-size:48px">My Queen's</h1>
+        <h2>Anniversary</h2>
+
+        <p>Enter Secret Anniversary PIN</p>
+
+        <div class="pin-dots" id="dots">
+            
+            <span class="dot"></span><span class="dot"></span>
+            <span class="dot"></span><span class="dot"></span>
+        </div>
+
+        <div class="keypad">
+            <button class="key" onclick="addPin('1')">1</button>
+            <button class="key" onclick="addPin('2')">2</button>
+            <button class="key" onclick="addPin('3')">3</button>
+            <button class="key" onclick="addPin('4')">4</button>
+            <button class="key" onclick="addPin('5')">5</button>
+            <button class="key" onclick="addPin('6')">6</button>
+            <button class="key" onclick="addPin('7')">7</button>
+            <button class="key" onclick="addPin('8')">8</button>
+            <button class="key" onclick="addPin('9')">9</button>
+            <button class="key" onclick="clearPin()">⌫</button>
+            <button class="key" onclick="addPin('0')">0</button>
+            <button class="key" onclick="checkPin()">✓</button>
+        </div>
+
+        <p class="pin-error" id="pinError"></p>
+        <small>Shhh... It's a Surprise! 💗</small>
+    </div>
+</section>
+
+<!-- 2. WELCOME -->
+<section class="page" id="welcomePage">
+    <img src="./WhatsApp Image 2026-12-23 at 10.34.00 AM (1).jpeg" width="200px" height="200px" style="border-radius: 10%;">
+    <div class="welcome-heart"></div>
+    <div class="small-title">A DAY FULL OF LOVE</div>
+    <h1>Happy Anniversary</h1>
+    <h2>My Queen!</h2>
+    <p style="max-width:350px;margin:20px">
+        Your smile is my favourite view, your happiness is my favourite wish,
+        and you are my favourite person. 💕
+    </p>
+    <button onclick="go('albumPage')">Next Surprise ❤️</button>
+</section>
+
+<!-- 3. ALBUM -->
+<section class="page" id="albumPage">
+    <div class="small-title">OUR BEAUTIFUL MEMORIES</div>
+    <h1>Beautiful Album</h1>
+    <p>Swipe or use arrows to view images</p>
+
+    <div class="album-box">
+        <img id="albumImage" class="album-photo"
+        src="./WhatsApp Image 2026-12-23 at 10.33.59 AM (1).jpeg"
+        alt="Our memory">
+        <div class="album-caption" id="albumCaption">Together feels perfect</div>
+    </div>
+
+    <div class="album-controls">
+        <button onclick="changePhoto(-1)">❮ Previous</button>
+        <button onclick="changePhoto(1)">Next ❯</button>
+    </div>
+
+    <br>
+    <button onclick="go('heartPage')">Open Secret Gift Box 🎁</button>
+</section>
+
+<!-- 4. HEART -->
+<section class="page" id="heartPage">
+    <div class="small-title">MADE WITH LOVE</div>
+    <h1>Only For You</h1>
+    <div class="heart-art">
+       <img src="WhatsApp Image 2026-12-23 at 10.34.00 AM.jpeg" width="300px" height="300px" style="border-radius: 10%;">
+    </div>
+    <p>Every little heartbeat whispers your name. ❤️</p>
+    <button onclick="go('letterPage')">Next Surprise</button>
+</section>
+
+<!-- 5. LETTER -->
+<section class="page" id="letterPage">
+    <div class="letter">
+        <h2>Happy Anniversary</h2>
+        <p>Dear My Queen ❤️,</p>
+        <p>
+            Happy Anniversary to the most special person in my life.
+            You make every ordinary day feel magical.
+        </p>
+        <p>
+            Thank you for every smile, every memory and every beautiful
+            moment. I am grateful to have you in my life.
+        </p>
+        <p>
+            I wish you endless happiness, love and success.
+            May our story become more beautiful with every passing year.
+        </p>
+        <p class="signature">With Love ❤️</p>
+    </div>
+    <br>
+    <button onclick="go('balloonPage')">Next Surprise 🌹</button>
+</section>
+
+<!-- 6. BALLOONS -->
+<section class="page" id="balloonPage">
+    <div class="small-title">A LITTLE CELEBRATION</div>
+    <h1>Pop the Balloons</h1>
+    <p>Tap every balloon to pop it! 🎈</p>
+
+    <div class="balloon-area">
+        <div class="balloon" onclick="pop(this)"></div>
+        <div class="balloon" onclick="pop(this)"></div>
+        <div class="balloon" onclick="pop(this)"></div>
+    </div>
+
+    <p id="balloonCount">0 / 3 Popped ❤️</p>
+    <button id="balloonNext" disabled onclick="go('cakePage')">
+        Next Surprise
+    </button>
+</section>
+
+<!-- 7. CAKE -->
+<section class="page" id="cakePage">
+    <div class="small-title">ONE MORE SPECIAL MOMENT</div>
+    <h1>Make a Wish...</h1>
+    <p>Close your eyes and make a beautiful wish. ✨</p>
+
+    <div class="candles" id="candles">🕯️ 🕯️ 🕯️</div>
+    <div class="cake" id="cake">🎂</div>
+    <h2>For My Queen</h2>
+
+    <p class="wish" id="wishText">Tap the cake to blow out the candles!</p>
+
+    <button id="cakeBtn" onclick="blowCandles()">Blow Candles ❤️</button>
+    <button id="poetryBtn" style="display:none" onclick="go('poetryPage')">
+        Final Poetry 💌
+    </button>
+</section>
+
+<!-- 8. FINAL POETRY -->
+<section class="page" id="poetryPage">
+    <div class="poetry">
+        <div style="font-size:40px">❤️</div>
+        <h1>This Poetry Is For You</h1>
+        <p>
+            You are the reason behind my smile,<br>
+            The one who makes life worthwhile.<br>
+            Every moment, every day,<br>
+            I choose you in every way. ❤️
+        </p>
+        <p>
+            No matter where our journey goes,<br>
+            My love for you will always grow.<br>
+            Today, tomorrow, forever too,<br>
+            My Queen, my heart belongs to you. 💕
+        </p>
+        <h2>Forever & Always</h2>
+        <p>Happy Anniversary, My Queen! 💍</p>
+    </div>
+    <br>
+    <button onclick="restart()">Restart Our Story ❤️</button>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
+
